@@ -1,0 +1,13 @@
+product_code,product_name,category,units_per_case,list_price_per_case_ngn,unit_cost_per_case_ngn
+P001,Malt Drink 330ml Can,Malt,24,7800,5910.0
+P002,Malt Drink 600ml PET,Malt,12,6900,4990.0
+P003,Cola 50cl PET,Soft Drink,12,3600,2760.0
+P004,Orange Soda 50cl PET,Soft Drink,12,3600,2700.0
+P005,Lemon Lime 50cl PET,Soft Drink,12,3600,2480.0
+P006,Table Water 75cl,Water,12,2400,1870.0
+P007,Table Water 1.5L,Water,6,2100,1590.0
+P008,Energy Drink 250ml Can,Energy,24,14400,10920.0
+P009,Fruit Juice 1L,Juice,10,13500,9350.0
+P010,Fruit Juice 315ml,Juice,24,10800,7830.0
+P011,Yoghurt Drink 500ml,Dairy,12,9600,6880.0
+P012,Iced Tea 50cl,Tea,12,6000,4640.0
