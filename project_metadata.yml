@@ -6,67 +6,99 @@
 # ============================================================
 
 project:
-  name: "[Project Title]"
-  slug: "[project-title-lowercase-hyphenated]"   # Used for folder names, URLs
+  name: "Sales Data Pipeline and Demand Forecast"
+  slug: "sales-pipeline-demand-forecast"        # Used for folder names, URLs
   version: "1.0.0"
   status: "completed"                             # Options: in-progress | completed | archived
-  last_updated: "YYYY-MM-DD"
+  last_updated: "2026-12-02"
 
 author:
-  name: "[Your Full Name]"
-  role: "[Your Role or Title]"
-  github: "[github_username]"
-  linkedin: "[linkedin_profile_url]"
-  email: "[optional]"
+  name: "Chiamaka Ijezie"
+  role: "Data Analyst"
+  github: "Ama-Amy"
+  linkedin: "[LinkedIn Profile]"
+  email: "vanessaijezie@gmail.com"
 
 project_type:
-  primary: "[e.g., exploratory-analysis]"        # See taxonomy below
+  primary: "end-to-end"                          # See taxonomy below
   secondary:
-    - "[e.g., dashboard]"
-    - "[e.g., data-pipeline]"
+    - "data-pipeline"
+    - "sql-analysis"
+    - "dashboard"
 
 # PROJECT TYPE TAXONOMY (pick what applies):
 # exploratory-analysis | sql-analysis | dashboard | data-pipeline
 # predictive-model | data-cleaning | reporting | visualization
 # end-to-end | automation | other
 
-domain: "[e.g., finance / healthcare / marketing / operations / education / other]"
+domain: "operations"
 
 tools:
   languages:
-    - "[e.g., Python 3.11]"
-    - "[e.g., SQL]"
+    - "Python"
+    - "SQL"
   libraries:
-    - "[e.g., pandas 2.0]"
-    - "[e.g., matplotlib 3.7]"
+    - "pandas"
+    - "numpy"
+    - "matplotlib"
+    - "SQLAlchemy"
+    - "PyMySQL"
+    - "openpyxl"
   platforms:
-    - "[e.g., GitHub]"
-    - "[e.g., Google Colab]"
+    - "MySQL"
+    - "Jupyter"
+    - "GitHub"
   visualization:
-    - "[e.g., Power BI]"
-    - "[e.g., Tableau]"
-    - "[e.g., Plotly]"
+    - "Power BI"
+    - "Excel"
+    - "matplotlib"
 
 data:
   sources:
-    - name: "[Source name]"
-      type: "[csv / api / database / web-scrape / manual / public-dataset]"
-      access: "[public / private / simulated / anonymized]"
-  row_count_approx: "[e.g., 50000]"
+    - name: "Branch sales exports (Lagos CSV, Abuja CSV, Ibadan Excel)"
+      type: "csv"
+      access: "private"
+    - name: "Product, customer and stock-on-hand master files"
+      type: "csv"
+      access: "private"
+  row_count_approx: "36464"
   date_range:
-    start: "YYYY-MM-DD"
-    end: "YYYY-MM-DD"
+    start: "2025-01-01"
+    end: "2026-06-30"
 
 outputs:
-  - type: "[notebook / dashboard / report / csv / script / slides]"
-    path: "[relative/path/to/output]"
-    description: "[One-line description]"
+  - type: "script"
+    path: "scripts/pipeline.py"
+    description: "Cleans, checks and combines the three branch files, then loads MySQL"
+  - type: "notebook"
+    path: "notebooks/p2_forecast.ipynb"
+    description: "3-month moving average forecast with a test on held-back months"
+  - type: "csv"
+    path: "data/processed/q3_2026_moving_average_forecast.csv"
+    description: "Jul-Sep 2026 forecast per branch and product"
+  - type: "script"
+    path: "queries/"
+    description: "Table definitions and the queries behind the findings"
+  - type: "report"
+    path: "reports/p2_reorder_model.xlsx"
+    description: "Excel reorder model with input cell, red flags and reorder list"
+  - type: "dashboard"
+    path: "reports/p2_report.pbix"
+    description: "One-page Power BI report"
+  - type: "report"
+    path: "docs/p2_memo.pdf"
+    description: "One-page memo with five answers and the reorder list summary"
 
 dependencies:
-  file: "[requirements.txt / environment.yml / packages.R / none]"
-  notes: "[Any setup instructions or environment caveats]"
+  file: "requirements.txt"
+  notes: "Raw files go in data/raw. MySQL is optional: set the DB_PASSWORD environment variable to load the Sales_pipeline database."
 
 tags:
-  - "[keyword-1]"
-  - "[keyword-2]"
-  - "[keyword-3]"
+  - "data-pipeline"
+  - "sql"
+  - "python"
+  - "demand-forecast"
+  - "moving-average"
+  - "inventory"
+  - "power-bi"
+  - "excel"
