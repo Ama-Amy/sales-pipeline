@@ -137,7 +137,7 @@ Three checks **stop the run with a clear message**: an unknown product code, a d
 
 **Validation:** rows in (36,464) equal clean (36,339) plus excluded (125). The log below is the pipeline's own record:
 
-![pipeline_run_log](visuals/run_log.png)
+![pipeline run log](visuals/pipeline_run_log.png)
 
 ---
 
