@@ -361,7 +361,6 @@ Data Analyst
 
 - 🔗 [LinkedIn](https://www.linkedin.com/in/chiamaka-vanessa-ijezie-techieuj/)
 - 💼 [GitHub](https://github.com/Ama-Amy)
-- 📧 vanessaijezie@gmail.com
 
 ---
 
