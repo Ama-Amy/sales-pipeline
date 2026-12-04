@@ -1,0 +1,17 @@
+read       Lagos   rows=15698
+dedupe     Lagos   15698 -> 15638
+read       Abuja   rows=11329
+dedupe     Abuja   11329 -> 11329
+read       Ibadan  rows=9437
+dedupe     Ibadan  9437 -> 9437
+checks     passed: products, dates, prices
+split      clean=36339  exceptions=125
+           exact duplicate row: 60
+           missing quantity: 40
+           missing customer ID: 25
+returns kept in clean (qty < 0): 34
+TOTAL      in=36464  clean=36339  excluded=125
+mysql      products: 12 rows
+mysql      customers: 210 rows
+mysql      stock: 36 rows
+mysql      sales: 36339 rows

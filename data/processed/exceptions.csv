@@ -1,0 +1,126 @@
+order_id,order_date,customer_id,product_code,product_name,qty_cases,unit_price,discount,branch,reason
+ORD101381,2025-02-19,C0068,P001,Malt Drink 330ml Can,4.0,7800.0,0.0,Lagos,exact duplicate row
+ORD101650,2025-03-01,C0085,P009,Fruit Juice 1L,5.0,13500.0,0.05,Lagos,exact duplicate row
+ORD102120,2025-03-15,C0032,P007,Table Water 1.5L,10.0,2100.0,0.0,Lagos,exact duplicate row
+ORD102124,2025-03-15,C0086,P005,Lemon Lime 50cl PET,5.0,3600.0,0.0,Lagos,exact duplicate row
+ORD102681,2025-04-01,C0010,P006,Table Water 75cl,2.0,2400.0,0.0,Lagos,exact duplicate row
+ORD102804,2025-04-04,C0060,P008,Energy Drink 250ml Can,5.0,14400.0,0.05,Lagos,exact duplicate row
+ORD102856,2025-04-05,C0054,P001,Malt Drink 330ml Can,2.0,7800.0,0.0,Lagos,exact duplicate row
+ORD102857,2025-04-05,C0077,P011,Yoghurt Drink 500ml,3.0,9600.0,0.0,Lagos,exact duplicate row
+ORD102871,2025-04-05,C0081,P003,Cola 50cl PET,3.0,3600.0,0.0,Lagos,exact duplicate row
+ORD103333,2025-04-17,C0035,P002,Malt Drink 600ml PET,25.0,6900.0,0.05,Lagos,exact duplicate row
+ORD103762,2025-04-29,C0028,P012,Iced Tea 50cl,6.0,6000.0,0.05,Lagos,exact duplicate row
+ORD103770,2025-04-29,C0065,P004,Orange Soda 50cl PET,10.0,3600.0,0.0,Lagos,exact duplicate row
+ORD104080,2025-05-07,C0041,P008,Energy Drink 250ml Can,3.0,14400.0,0.0,Lagos,exact duplicate row
+ORD104643,2025-05-21,C0023,P009,Fruit Juice 1L,6.0,13500.0,0.05,Lagos,exact duplicate row
+ORD105103,2025-06-02,C0053,P012,Iced Tea 50cl,4.0,6000.0,0.0,Lagos,exact duplicate row
+ORD105663,2025-06-16,C0049,P004,Orange Soda 50cl PET,14.0,3600.0,0.0,Lagos,exact duplicate row
+ORD105725,2025-06-17,C0009,P003,Cola 50cl PET,41.0,3600.0,0.05,Lagos,exact duplicate row
+ORD105834,2025-06-20,C0027,P011,Yoghurt Drink 500ml,2.0,9600.0,0.0,Lagos,exact duplicate row
+ORD105912,2025-06-23,C0036,P003,Cola 50cl PET,3.0,3600.0,0.0,Lagos,exact duplicate row
+ORD106283,2025-07-01,C0053,P004,Orange Soda 50cl PET,17.0,3600.0,0.0,Lagos,exact duplicate row
+ORD106489,2025-07-05,C0055,P008,Energy Drink 250ml Can,3.0,14400.0,0.0,Lagos,exact duplicate row
+ORD107001,2025-07-19,C0071,P005,Lemon Lime 50cl PET,46.0,3600.0,0.05,Lagos,exact duplicate row
+ORD107473,2025-07-31,C0077,P011,Yoghurt Drink 500ml,1.0,9600.0,0.0,Lagos,exact duplicate row
+ORD107967,2025-08-14,C0015,P007,Table Water 1.5L,2.0,2100.0,0.0,Lagos,exact duplicate row
+ORD108038,2025-08-16,C0013,P009,Fruit Juice 1L,11.0,13500.0,0.05,Lagos,exact duplicate row
+ORD108192,2025-08-21,C0074,P003,Cola 50cl PET,12.0,3600.0,0.0,Lagos,exact duplicate row
+ORD108650,2025-09-03,C0062,P012,Iced Tea 50cl,11.0,6000.0,0.05,Lagos,exact duplicate row
+ORD108852,2025-09-10,C0017,P003,Cola 50cl PET,11.0,3600.0,0.0,Lagos,exact duplicate row
+ORD109160,2025-09-20,C0075,P011,Yoghurt Drink 500ml,1.0,9600.0,0.0,Lagos,exact duplicate row
+ORD109169,2025-09-20,C0056,P001,Malt Drink 330ml Can,1.0,7800.0,0.0,Lagos,exact duplicate row
+ORD109335,2025-09-25,C0087,P011,Yoghurt Drink 500ml,1.0,9600.0,0.0,Lagos,exact duplicate row
+ORD109359,2025-09-26,C0080,P008,Energy Drink 250ml Can,2.0,14400.0,0.0,Lagos,exact duplicate row
+ORD109465,2025-09-30,C0089,P005,Lemon Lime 50cl PET,2.0,3600.0,0.0,Lagos,exact duplicate row
+ORD110122,2025-10-22,C0063,P001,Malt Drink 330ml Can,19.0,8420.0,0.05,Lagos,exact duplicate row
+ORD110736,2025-11-13,C0069,P012,Iced Tea 50cl,3.0,6480.0,0.0,Lagos,exact duplicate row
+ORD110943,2025-11-21,C0088,P005,Lemon Lime 50cl PET,3.0,3890.0,0.0,Lagos,exact duplicate row
+ORD111262,2025-12-03,C0073,P008,Energy Drink 250ml Can,1.0,15550.0,0.0,Lagos,exact duplicate row
+ORD111938,2025-12-23,C0057,P008,Energy Drink 250ml Can,3.0,15550.0,0.0,Lagos,exact duplicate row
+ORD111955,2025-12-24,C0026,P012,Iced Tea 50cl,3.0,6480.0,0.0,Lagos,exact duplicate row
+ORD112337,2026-01-08,C0055,P004,Orange Soda 50cl PET,1.0,3890.0,0.0,Lagos,exact duplicate row
+ORD112410,2026-01-12,C0075,P012,Iced Tea 50cl,1.0,6480.0,0.0,Lagos,exact duplicate row
+ORD113856,2026-03-05,C0047,P011,Yoghurt Drink 500ml,4.0,10370.0,0.0,Lagos,exact duplicate row
+ORD114223,2026-03-17,C0056,P002,Malt Drink 600ml PET,3.0,7450.0,0.0,Lagos,exact duplicate row
+ORD115361,2026-04-18,C0051,P003,Cola 50cl PET,2.0,3890.0,0.0,Lagos,exact duplicate row
+ORD115510,2026-04-23,C0056,P002,Malt Drink 600ml PET,3.0,7450.0,0.0,Lagos,exact duplicate row
+ORD115558,2026-04-24,C0065,P002,Malt Drink 600ml PET,9.0,7450.0,0.0,Lagos,exact duplicate row
+ORD115649,2026-04-27,C0013,P005,Lemon Lime 50cl PET,38.0,3890.0,0.05,Lagos,exact duplicate row
+ORD115787,2026-04-30,C0042,P003,Cola 50cl PET,12.0,3890.0,0.0,Lagos,exact duplicate row
+ORD116044,2026-05-07,C0032,P006,Table Water 75cl,6.0,2590.0,0.0,Lagos,exact duplicate row
+ORD116122,2026-05-09,C0021,P010,Fruit Juice 315ml,12.0,11660.0,0.05,Lagos,exact duplicate row
+ORD116204,2026-05-12,C0021,P003,Cola 50cl PET,41.0,3890.0,0.05,Lagos,exact duplicate row
+ORD116337,2026-05-15,C0022,P012,Iced Tea 50cl,5.0,6480.0,0.05,Lagos,exact duplicate row
+ORD116384,2026-05-16,C0004,P006,Table Water 75cl,10.0,2590.0,0.0,Lagos,exact duplicate row
+ORD116520,2026-05-20,C0037,P006,Table Water 75cl,4.0,2590.0,0.0,Lagos,exact duplicate row
+ORD116643,2026-05-23,C0059,P010,Fruit Juice 315ml,1.0,11660.0,0.0,Lagos,exact duplicate row
+ORD116742,2026-05-26,C0062,P004,Orange Soda 50cl PET,32.0,3890.0,0.05,Lagos,exact duplicate row
+ORD117131,2026-06-05,C0046,P001,Malt Drink 330ml Can,21.0,8420.0,0.05,Lagos,exact duplicate row
+ORD117183,2026-06-06,C0063,P008,Energy Drink 250ml Can,9.0,15550.0,0.05,Lagos,exact duplicate row
+ORD117365,2026-06-11,C0034,P003,Cola 50cl PET,4.0,3890.0,0.0,Lagos,exact duplicate row
+ORD117937,2026-06-25,C0007,P003,Cola 50cl PET,3.0,3890.0,0.0,Lagos,exact duplicate row
+ORD100021,2025-01-01,C0130,P009,Fruit Juice 1L,,13500.0,0.0,Ibadan,missing quantity
+ORD100052,2025-01-02,C0101,P006,Table Water 75cl,,2400.0,0.0,Ibadan,missing quantity
+ORD100272,2025-01-10,C0098,P002,Malt Drink 600ml PET,,6900.0,0.05,Ibadan,missing quantity
+ORD100472,2025-01-18,C0091,P002,Malt Drink 600ml PET,,6900.0,0.0,Ibadan,missing quantity
+ORD101447,2025-02-21,C0133,P010,Fruit Juice 315ml,,10800.0,0.05,Ibadan,missing quantity
+ORD102065,2025-03-13,C0095,P007,Table Water 1.5L,,2100.0,0.0,Ibadan,missing quantity
+ORD103166,2025-04-12,C0097,P009,Fruit Juice 1L,,13500.0,0.0,Ibadan,missing quantity
+ORD103170,2025-04-12,C0140,P009,Fruit Juice 1L,,13500.0,0.0,Ibadan,missing quantity
+ORD103340,2025-04-17,C0105,P009,Fruit Juice 1L,,13500.0,0.0,Ibadan,missing quantity
+ORD103957,2025-05-03,C0119,P005,Lemon Lime 50cl PET,,3600.0,0.0,Ibadan,missing quantity
+ORD104099,2025-05-07,C0134,P010,Fruit Juice 315ml,,10800.0,0.0,Ibadan,missing quantity
+ORD105779,2025-06-18,C0126,P012,Iced Tea 50cl,,6000.0,0.05,Ibadan,missing quantity
+ORD106630,2025-07-09,C0129,P008,Energy Drink 250ml Can,,14400.0,0.0,Ibadan,missing quantity
+ORD106952,2025-07-17,C0137,P002,Malt Drink 600ml PET,,6900.0,0.0,Ibadan,missing quantity
+ORD108012,2025-08-15,C0118,P011,Yoghurt Drink 500ml,,9600.0,0.05,Ibadan,missing quantity
+ORD108249,2025-08-22,C0107,P012,Iced Tea 50cl,,6000.0,0.0,Ibadan,missing quantity
+ORD109539,2025-10-02,C0102,P004,Orange Soda 50cl PET,,3890.0,0.0,Ibadan,missing quantity
+ORD109743,2025-10-09,C0145,P005,Lemon Lime 50cl PET,,3890.0,0.0,Ibadan,missing quantity
+ORD109928,2025-10-15,C0127,P004,Orange Soda 50cl PET,,3890.0,0.0,Ibadan,missing quantity
+ORD110137,2025-10-22,C0145,P007,Table Water 1.5L,,2270.0,0.0,Ibadan,missing quantity
+ORD112013,2025-12-25,C0107,P009,Fruit Juice 1L,,14580.0,0.0,Ibadan,missing quantity
+ORD112343,2026-01-08,C0135,P010,Fruit Juice 315ml,,11660.0,0.05,Ibadan,missing quantity
+ORD112980,2026-02-03,C0133,P005,Lemon Lime 50cl PET,,3890.0,0.05,Ibadan,missing quantity
+ORD113080,2026-02-06,C0122,P001,Malt Drink 330ml Can,,8420.0,0.0,Ibadan,missing quantity
+ORD114052,2026-03-11,C0111,P011,Yoghurt Drink 500ml,,10370.0,0.0,Ibadan,missing quantity
+ORD114667,2026-03-30,C0129,P008,Energy Drink 250ml Can,,15550.0,0.0,Ibadan,missing quantity
+ORD115586,2026-04-24,C0136,P010,Fruit Juice 315ml,,11660.0,0.05,Ibadan,missing quantity
+ORD115667,2026-04-27,C0140,P011,Yoghurt Drink 500ml,,10370.0,0.0,Ibadan,missing quantity
+ORD116401,2026-05-16,C0135,P001,Malt Drink 330ml Can,,8420.0,0.05,Ibadan,missing quantity
+ORD116580,2026-05-21,C0125,P007,Table Water 1.5L,,2270.0,0.0,Ibadan,missing quantity
+ORD116713,2026-05-25,C0139,P002,Malt Drink 600ml PET,,7450.0,0.0,Ibadan,missing quantity
+ORD116815,2026-05-27,C0125,P001,Malt Drink 330ml Can,,8420.0,0.0,Ibadan,missing quantity
+ORD116851,2026-05-28,C0136,P003,Cola 50cl PET,,3890.0,0.05,Ibadan,missing quantity
+ORD116973,2026-06-01,C0142,P007,Table Water 1.5L,,2270.0,0.0,Ibadan,missing quantity
+ORD117021,2026-06-02,C0128,P007,Table Water 1.5L,,2270.0,0.0,Ibadan,missing quantity
+ORD117114,2026-06-04,C0134,P009,Fruit Juice 1L,,14580.0,0.0,Ibadan,missing quantity
+ORD117157,2026-06-05,C0112,P004,Orange Soda 50cl PET,,3890.0,0.05,Ibadan,missing quantity
+ORD117537,2026-06-15,C0145,P009,Fruit Juice 1L,,14580.0,0.0,Ibadan,missing quantity
+ORD117672,2026-06-18,C0126,P008,Energy Drink 250ml Can,,15550.0,0.05,Ibadan,missing quantity
+ORD118021,2026-06-26,C0138,P010,Fruit Juice 315ml,,11660.0,0.0,Ibadan,missing quantity
+ORD100385,2025-01-15,,P005,Lemon Lime 50cl PET,12.0,3600.0,0.0,Abuja,missing customer ID
+ORD100770,2025-01-29,,P011,Yoghurt Drink 500ml,1.0,9600.0,0.0,Abuja,missing customer ID
+ORD101253,2025-02-14,,P001,Malt Drink 330ml Can,19.0,7800.0,0.05,Abuja,missing customer ID
+ORD101908,2025-03-08,,P006,Table Water 75cl,-9.0,2400.0,0.0,Abuja,missing customer ID
+ORD101981,2025-03-11,,P001,Malt Drink 330ml Can,22.0,7800.0,0.05,Abuja,missing customer ID
+ORD102031,2025-03-12,,P009,Fruit Juice 1L,3.0,13500.0,0.0,Abuja,missing customer ID
+ORD102035,2025-03-12,,P010,Fruit Juice 315ml,2.0,10800.0,0.0,Abuja,missing customer ID
+ORD105789,2025-06-18,,P001,Malt Drink 330ml Can,3.0,7800.0,0.0,Abuja,missing customer ID
+ORD107330,2025-07-26,,P012,Iced Tea 50cl,1.0,6000.0,0.0,Abuja,missing customer ID
+ORD107782,2025-08-08,,P001,Malt Drink 330ml Can,14.0,7800.0,0.0,Abuja,missing customer ID
+ORD108209,2025-08-21,,P009,Fruit Juice 1L,2.0,13500.0,0.0,Abuja,missing customer ID
+ORD108344,2025-08-25,,P007,Table Water 1.5L,3.0,2100.0,0.0,Abuja,missing customer ID
+ORD108981,2025-09-13,,P009,Fruit Juice 1L,1.0,13500.0,0.0,Abuja,missing customer ID
+ORD109240,2025-09-22,,P003,Cola 50cl PET,29.0,3600.0,0.05,Abuja,missing customer ID
+ORD109544,2025-10-02,,P009,Fruit Juice 1L,5.0,14580.0,0.05,Abuja,missing customer ID
+ORD111835,2025-12-19,,P006,Table Water 75cl,10.0,2590.0,0.0,Abuja,missing customer ID
+ORD112085,2025-12-27,,P003,Cola 50cl PET,32.0,3890.0,0.05,Abuja,missing customer ID
+ORD113405,2026-02-18,,P009,Fruit Juice 1L,6.0,14580.0,0.05,Abuja,missing customer ID
+ORD114106,2026-03-12,,P007,Table Water 1.5L,7.0,2270.0,0.0,Abuja,missing customer ID
+ORD114521,2026-03-25,,P002,Malt Drink 600ml PET,2.0,7450.0,0.0,Abuja,missing customer ID
+ORD115123,2026-04-11,,P007,Table Water 1.5L,15.0,2270.0,0.0,Abuja,missing customer ID
+ORD115766,2026-04-29,,P012,Iced Tea 50cl,2.0,6480.0,0.0,Abuja,missing customer ID
+ORD116861,2026-05-28,,P008,Energy Drink 250ml Can,5.0,15550.0,0.0,Abuja,missing customer ID
+ORD117640,2026-06-17,,P009,Fruit Juice 1L,8.0,14580.0,0.0,Abuja,missing customer ID
+ORD118040,2026-06-26,,P006,Table Water 75cl,10.0,2590.0,0.0,Abuja,missing customer ID
