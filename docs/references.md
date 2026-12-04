@@ -13,4 +13,4 @@
 ## Project materials
 
 - `p2_memo.pdf`: the one-page memo given to the client.
-- Project brief: the assignment brief listing the tasks and deliverables. Add it to this folder only if you are allowed to share it.
+
