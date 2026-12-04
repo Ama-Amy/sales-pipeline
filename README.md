@@ -1,4 +1,4 @@
-# [Sales Data Pipeline and Demand Forecast]
+# Sales Data Pipeline and Demand Forecast
 > *A repeatable pipeline that turns three differently formatted branch sales files into one checked dataset, forecasts July to September 2026 demand, and shows which products to reorder.*
 
 ![Dashboard](visuals/dashboard.png)
@@ -186,7 +186,6 @@ The full list of every file and column is in [`docs/data_dictionary.md`](docs/da
 ---
 
 ## 7. ERD - Entity Relationship Diagram
-### *(Primarily for SQL Projects - remove this section if not applicable)*
 
 ```mermaid
 erDiagram
