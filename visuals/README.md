@@ -4,7 +4,7 @@
 | # | File name | What it shows | Used in README | Status |
 |---|---|---|---|---|
 | 1 | `dashboard.png` | The Power BI report page | Top of the page | Included |
-| 2 | `pipeline_log.png` | Terminal output at the end of `python scripts/pipeline.py`, ending with the `TOTAL` line | Section 5, Validation | Included |
+| 2 | `pipeline_run_log.png` | Terminal output at the end of `python scripts/pipeline.py`, ending with the `TOTAL` line | Section 5, Validation | Included |
 | 3 | `excel_reorder_model.png` | The `Model` sheet with red rows | Section 8 | Included |
 | 4 | `sql_net_sales_yoy.png` | MySQL result of the net sales and growth query | Section 9, Insight 1 | Included |
 | 5 | `sql_margin_rank.png` | MySQL result of the margin ranking query (all 36 rows if possible) | Section 9, Insight 1 | Included |
