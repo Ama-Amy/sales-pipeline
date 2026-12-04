@@ -1,19 +1,7 @@
-# [Project Title]
-> *One sentence. What did you analyze, build, or solve - and why does it matter?*
+# [Sales Data Pipeline and Demand Forecast]
+> *A repeatable pipeline that turns three differently formatted branch sales files into one checked dataset, forecasts July to September 2026 demand, and shows which products to reorder.*
 
----
-
-## ⚙️ Project Type Flags
-> *Check what applies. This helps reviewers and collaborators understand the nature of the work at a glance. Delete this block before publishing.*
-
-- [ ] Exploratory Data Analysis (EDA)
-- [ ] SQL Analysis / Querying
-- [ ] Dashboard / Data Visualization
-- [ ] Data Pipeline / ETL
-- [ ] Predictive Modelling / Machine Learning
-- [ ] Data Cleaning / Wrangling
-- [ ] End-to-End (multiple of the above)
-- [ ] Other: ___________
+![Dashboard](visuals/dashboard.png)
 
 ---
 
@@ -24,7 +12,7 @@
 4. [Repository Structure](#4-repository-structure)
 5. [Data Workflow](#5-data-workflow)
 6. [Data Model & Schema](#6-data-model--schema)
-7. [ERD - Entity Relationship Diagram](#7-erd--entity-relationship-diagram) *(SQL projects)*
+7. [ERD - Entity Relationship Diagram](#7-erd--entity-relationship-diagram)
 8. [Analysis & Metrics](#8-analysis--metrics)
 9. [Key Insights](#9-key-insights)
 10. [Recommendations](#10-recommendations)
@@ -37,32 +25,13 @@
 
 ## 1. Project Overview
 
-<!--
-  Write 3–5 sentences in plain language.
-  Cover: context → problem → approach → outcome.
-  Read it out loud. If it sounds like a form - rewrite it.
+**Context:** A beverage business sells in cases through three branches (Lagos, Abuja and Ibadan). Each branch exports its sales in a different format, so there was no single trusted dataset, no forecast of coming demand, and no view of which products were about to run short.
 
-  WHAT GOOD LOOKS LIKE:
-  "A mid-size retail business was seeing inconsistent revenue across
-  its regional stores but couldn't identify the root cause. This project
-  explored 18 months of transaction data across five regions to determine
-  whether underperformance was driven by sales volume, pricing, or return
-  rates. The analysis revealed that one region's gap was almost entirely
-  explained by an unusually high return rate on a single product category -
-  a finding invisible in the company's top-level reporting."
+**Problem Statement:** Combine and validate 18 months of branch sales, measure sales and margin, forecast July to September 2026 demand for every branch and product, and turn that forecast into a reorder list that planners can adjust.
 
-  WHAT TO AVOID:
-  "This project analyzes sales data to find trends and insights."
-  (Too vague. Could describe 10,000 projects. Describes none of them.)
--->
+**Approach:** A Python pipeline cleans, checks and combines the three files (and loads them into MySQL); SQL answers the sales and margin questions; a 3-month moving average forecasts demand and is first tested on April to June 2026, which is held back; an Excel model turns the forecast into reorder points; and a Power BI dashboard and a one-page memo present the results.
 
-**Context:** [The business, research, or personal situation that motivated this project.]
-
-**Problem Statement:** [The specific question or challenge you were addressing.]
-
-**Approach:** [In 1–2 sentences - how did you tackle it?]
-
-**Outcome:** [What did you produce or discover?]
+**Outcome:** 36,464 raw rows became 36,339 clean rows, with 125 excluded and logged. Net sales are ₦1.65bn. The forecast is 70,909 cases for July to September 2026, but the test shows it runs about 45% low because demand is seasonal. At 7 days of safety stock, 23 of 36 branch-product pairs are below their reorder point.
 
 ---
 
