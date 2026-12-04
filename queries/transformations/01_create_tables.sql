@@ -1,12 +1,11 @@
--- Tables for the sales database, with primary and foreign keys (MySQL 8.0+)
--- The tables are also created and loaded by scripts/pipeline.py when DB_PASSWORD is set.
+-- Table definitions with primary and foreign keys (MySQL 8.0+)
 CREATE DATABASE IF NOT EXISTS Sales_pipeline;
 USE Sales_pipeline;
 
--- To rebuild from scratch (this deletes the loaded data), run this first:
+-- To rebuild from scratch (this deletes the loaded data), run these first:
 -- DROP TABLE IF EXISTS sales, stock, customers, products;
 
--- Parents first, then the tables that depend on them
+-- SQL 1: tables with primary and foreign keys (parents first)
 CREATE TABLE products (
   product_code VARCHAR(10) PRIMARY KEY,
   product_name VARCHAR(60) NOT NULL,
@@ -46,4 +45,3 @@ CREATE TABLE stock (
   PRIMARY KEY (branch, product_code),
   FOREIGN KEY (product_code) REFERENCES products(product_code)
 );
-
