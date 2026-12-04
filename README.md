@@ -37,26 +37,10 @@
 
 ## 2. Objectives
 
-<!--
-  Write objectives that are specific enough to succeed or fail.
-  Use action-oriented verbs: Identify, Determine, Quantify, Build, Evaluate.
-
-  WHAT GOOD LOOKS LIKE:
-  ✅ "Determine whether customer churn rate correlates with support ticket volume."
-  ✅ "Identify the top three revenue-driving product categories across all regions."
-  ✅ "Build a reproducible pipeline that ingests and cleans daily sales exports."
-
-  WHAT TO AVOID:
-  ❌ "Explore the data."
-  ❌ "Gain insights."
-  ❌ "Understand trends."
-  (These can't fail - which means they can't succeed either.)
--->
-
-- **Primary Objective:** [The main thing you set out to do]
-- **Secondary Objective 1:** [Supporting goal]
-- **Secondary Objective 2:** [Supporting goal]
-- **Secondary Objective 3:** [Remove if not applicable]
+- **Primary Objective:** Build a repeatable pipeline that turns three raw branch files into one validated dataset, stops with a clear message on bad data, and records every row it excludes.
+- **Secondary Objective 1:** Load the data into MySQL and answer, in SQL, net sales by branch and month with year-on-year growth, and products ranked by gross margin within each branch.
+- **Secondary Objective 2:** Forecast July to September 2026 demand per branch and product with a 3-month moving average, and measure its error on April to June 2026 held back.
+- **Secondary Objective 3:** Turn the forecast into a reorder model with an adjustable safety stock, and report it in a one-page Power BI dashboard.
 
 > 💡 *Every analysis decision in this project traces back to one of these objectives.*
 
@@ -66,387 +50,278 @@
 
 ### Scope
 
-<!--
-  WHAT GOOD LOOKS LIKE:
-  In Scope: "Transaction-level data for Regions A–E, Jan 2023–Jun 2024.
-             Analysis covers revenue, return rates, and product category performance."
-  Out of Scope: "Customer demographics and marketing spend data were excluded -
-                 demographic data was incomplete for two regions, and marketing
-                 data sits in a separate system outside this engagement."
-
-  WHAT TO AVOID:
-  ❌ Leaving Out of Scope blank. This is the section that protects your credibility.
-     If you don't define the fence, reviewers assume you missed things.
--->
-
 | Dimension | Details |
 |-----------|---------|
-| **In Scope** | [What is included - data sources, time periods, segments] |
-| **Out of Scope** | [What you explicitly excluded - and a brief reason why] |
-| **Time Period** | [Date range of the data or the project itself] |
-| **Granularity** | [Unit of analysis - row-level, daily aggregates, per-user, etc.] |
+| **In Scope** | Sales lines for Lagos, Abuja and Ibadan from January 2025 to June 2026; product, customer and stock files; net sales, margin, returns, forecast and reorder logic |
+| **Out of Scope** | Price or promotion effects on demand; seasonal or machine-learning forecasts (the brief asks for a 3-month moving average); supplier costs beyond the unit cost in the product file |
+| **Time Period** | 1 January 2025 to 30 June 2026 (stock snapshot at 30 June 2026) |
+| **Granularity** | One row per order line; forecasts per branch, product and month |
 
 ### Tools & Technologies
 
-<!--
-  List only what you actually used on this project.
-  This is not your skills section - it's the project's technical context.
--->
-
 | Category | Tool(s) Used |
 |----------|-------------|
-| Data Storage | [e.g., PostgreSQL, CSV files, BigQuery, S3] |
-| Data Processing | [e.g., Python, R, SQL, Excel, dbt] |
-| Analysis | [e.g., pandas, dplyr, custom SQL queries] |
-| Visualization | [e.g., Matplotlib, Tableau, Power BI, Looker] |
-| Version Control | [e.g., Git / GitHub] |
-| Documentation | [e.g., Markdown, Notion] |
-| Other | [Any additional tools] |
+| Data Storage | CSV and Excel source files, MySQL |
+| Data Processing | Python (pandas, NumPy, openpyxl), SQL |
+| Analysis | SQLAlchemy, PyMySQL, 3-month moving average, Excel formulas |
+| Visualization | Power BI, Matplotlib |
+| Version Control | Git / GitHub |
+| Documentation | Markdown |
+| Other | Jupyter (VS Code) |
 
 ---
 
 ## 4. Repository Structure
 
 ```
-[project-root]/
+sales-pipeline-demand-forecast/
 │
 ├── data/
-│   ├── raw/                  # Original, unmodified source data - never edited
-│   ├── processed/            # Cleaned and transformed data
-│   └── external/             # Reference data, lookup tables, third-party files
+│   ├── raw/                  # The six input files (not stored here; see the note inside)
+│   └── processed/            # Pipeline and forecast outputs
 │
-├── notebooks/                # Jupyter, R Markdown, or Colab notebooks
+├── notebooks/                # p2_forecast.ipynb and p2_forecast.html
 │
-├── scripts/                  # Reusable .py, .R, or .sh processing files
+├── scripts/                  # pipeline.py, forecast.py, check_outputs.py
 │
-├── queries/                  # SQL files (retain this folder for SQL-heavy projects)
-│   ├── exploratory/          # Ad-hoc or investigative queries
-│   ├── transformations/      # Cleaning and reshaping logic
-│   └── final/                # Production-ready or presentation queries
+├── queries/
+│   ├── transformations/      # Table definitions with keys
+│   └── final/                # Net sales with growth; margin ranking
 │
-├── reports/                  # Final outputs: PDFs, slide decks, Word docs
+├── reports/                  # p2_reorder_model.xlsx, p2_report.pbix, p2_report.pdf
 │
-├── visuals/                  # Exported charts, dashboard screenshots, ERD diagrams
+├── visuals/                  # Dashboard and screenshots used in this README
 │
-├── docs/                     # Data dictionaries, schema notes, reference material
+├── docs/                     # Memo, data dictionary, project notes, references
 │
-├── project_metadata.yml      # Machine-readable metadata (optional)
+├── project_metadata.yml      # Machine-readable metadata
+├── requirements.txt          # Python packages
 └── README.md                 # You are here
 ```
-
-> ⚠️ *Delete folders you didn't use. An empty folder is worse than no folder.*
-> SQL-heavy projects: keep `queries/`. Analysis-only projects: keep `notebooks/`. Both? Keep both.
 
 ---
 
 ## 5. Data Workflow
 
-<!--
-  Show how data moved through your project - from source to output.
-  Every transformation decision should be traceable here.
-
-  WHAT GOOD LOOKS LIKE:
-  1. Source: "Monthly CSV exports pulled from the internal POS system.
-              Five files, one per region, covering Jan 2023–Jun 2024."
-  2. Ingestion: "Loaded into Python using pandas. Files concatenated into
-                 a single dataframe (approx. 340,000 rows)."
-  3. Cleaning: "Removed 1.2% of rows with null transaction IDs.
-                Standardised date formats across regional files.
-                Resolved product category naming inconsistencies (3 variants → 1)."
-  4. Transformation: "Created a returns_rate field at product-category level.
-                      Aggregated to weekly and regional grain for trend analysis."
-  5. Analysis: "Descriptive statistics, regional comparison, return rate
-                segmentation by product category."
-  6. Output: "Summary report (PDF), annotated notebook, processed CSV."
-
-  WHAT TO AVOID:
-  ❌ "Data was cleaned and analysed." (No chain. No decisions. No trust.)
--->
-
 ```
-[Data Source(s)]
+[Three branch files + product, customer, stock files]
       ↓
-[Ingestion / Collection Method]
+[Python pipeline: read, rename, parse, clean, deduplicate, combine]
       ↓
-[Cleaning & Transformation]
+[Checks that stop the run → clean_sales.csv, exceptions.csv, run_log.txt]
       ↓
-[Analysis / Modelling / Querying]
+[MySQL: net sales, growth, margin ranking]   [Forecast: 3-month moving average + test]
       ↓
-[Output / Visualisation / Reporting]
+[Excel reorder model]  →  [Power BI dashboard + one-page memo]
 ```
 
-1. **Source:** [Where did the data come from? Format, size, access method.]
-2. **Ingestion:** [How was it brought in?]
-3. **Cleaning:** [What issues did you find and fix?]
-4. **Transformation:** [What new fields, aggregations, or structures did you create?]
-5. **Analysis:** [What methods - statistical, visual, query-based, model-based?]
-6. **Output:** [What form do the results take?]
+1. **Source:** Sales files from Lagos (CSV), Abuja (CSV) and Ibadan (Excel), January 2025 to June 2026, plus product (12), customer (210) and stock (36 branch-product pairs) files.
+2. **Ingestion:** Every file is read as text so nothing changes on load, then renamed to one set of column names.
+3. **Cleaning:** The problems found and how each was handled are in the table below.
+4. **Transformation:** Branch added to each row; product names taken from the product master; the three branches combined into one table; monthly demand built per branch and product; forecast and reorder fields added in the notebook and Excel.
+5. **Analysis:** SQL for net sales, growth and margin; a 3-month moving average with an error test; reorder point logic in Excel.
+6. **Output:** `clean_sales.csv`, `exceptions.csv`, `run_log.txt`, the forecast files, an Excel model, a Power BI report and a memo.
+
+| Problem found | How it was handled |
+|---|---|
+| Three column layouts | Renamed to one set of names |
+| Three date formats (`dd/mm/yyyy`, `mm-dd-yyyy`, ISO) | Each file parsed with its own format, because guessing mixes up day and month |
+| Prices with `₦` signs and commas; discounts as `0.05` or `5%` | Converted to numbers and fractions |
+| Inconsistent product names (Ibadan) | Names taken from the product master by code |
+| 60 exact duplicate rows (Lagos) | Excluded, with a reason |
+| 40 rows with no quantity (Ibadan), 25 with no customer ID (Abuja) | Excluded, with a reason |
+| 35 negative quantities (Abuja) | Treated as returns and kept (34 in the clean file; one has no customer ID and is excluded) |
+| Price rose about 8% from October 2025 | The price check uses 20%, so it does not stop on real prices |
+
+Three checks **stop the run with a clear message**: an unknown product code, a date outside the period, and a price more than 20% from the product master. Each was tested by feeding it a bad value.
+
+**Validation:** rows in (36,464) equal clean (36,339) plus excluded (125). The log below is the pipeline's own record:
+
+![Run log](visuals/run_log.png)
 
 ---
 
 ## 6. Data Model & Schema
 
-<!--
-  Define your fields so that someone reading your analysis can follow along
-  without digging through your code.
+The full list of every file and column is in [`docs/data_dictionary.md`](docs/data_dictionary.md). The main ones are below.
 
-  WHAT GOOD LOOKS LIKE (one row example):
-  | transaction_id | string | Unique identifier per sales transaction | TXN-00482 |
-  | return_flag    | boolean | Whether the transaction included a return | TRUE |
-  | region_code    | string | Two-letter identifier for store region | "NE" |
-
-  WHAT TO AVOID:
-  ❌ Skipping this section because "the field names are self-explanatory."
-     They're not. Not to a reviewer. Not to you in six months.
-
-  📌 FOR SQL PROJECTS: If you have multiple tables, create one block per table.
-     Describe join keys and relationships here. Your ERD (Section 7) will
-     visualise what this section describes in text.
-
-  📌 FOR NON-SQL PROJECTS: Describe the shape of your dataset informally
-     if a formal schema doesn't apply. Even one paragraph is more helpful than nothing.
--->
-
-### Dataset / Table: `[name]`
+### Dataset / Table: `clean_sales` (and MySQL table `sales`)
 
 | Field Name | Data Type | Description | Example Value |
 |------------|-----------|-------------|---------------|
-| `[field_1]` | [string / int / date / float / boolean] | [What this field represents] | [Non-sensitive example] |
-| `[field_2]` | [string / int / date / float / boolean] | [What this field represents] | [Non-sensitive example] |
-| `[field_3]` | [string / int / date / float / boolean] | [What this field represents] | [Non-sensitive example] |
+| `order_id` | text | Order number | `ORD100001` |
+| `order_date` | date | Date of the order | `2025-01-01` |
+| `customer_id` | text | Customer | `C0007` |
+| `product_code` | text | Product | `P003` |
+| `qty_cases` | number | Cases sold; negative is a return | `3` |
+| `unit_price` | number | Price per case in naira | `3600` |
+| `discount` | number | Discount as a fraction | `0.05` |
+| `branch` | text | Lagos, Abuja or Ibadan | `Lagos` |
 
-> **Row count (approx.):** [X rows]
-> **Date range:** [Start] – [End]
-> **Key join / relationship:** [e.g., `orders.customer_id` → `customers.id`]
+- **Row count:** 36,339 rows
+- **Date range:** 2025-01-01 to 2026-06-30
+- **Key:** `(order_id, product_code)`; foreign keys to `products` and `customers`
 
-*Add additional table blocks as needed for multi-table projects.*
+### Dataset / Table: `products` and `stock`
+
+| Field Name | Data Type | Description | Example Value |
+|------------|-----------|-------------|---------------|
+| `product_code` | text | Product key | `P001` |
+| `unit_cost_per_case_ngn` | number | Cost per case in naira | (from the product file) |
+| `cases_on_hand` | integer | Cases in stock at 30 June 2026 | `147` |
+| `supplier_lead_time_days` | integer | Days for supply to arrive | `6` |
+
+- **Row count:** 12 products; 36 stock rows (one per branch and product)
+
+### Dataset / Table: `q3_2026_moving_average_forecast`
+
+| Field Name | Data Type | Description | Example Value |
+|------------|-----------|-------------|---------------|
+| `branch`, `product_code` | text | The series | `Abuja`, `P001` |
+| `month` | date | Forecast month | `2026-07-01` |
+| `forecast_cases` | number | Forecast cases | `636.3` |
+
+- **Row count:** 108 rows (36 series × 3 months)
 
 ---
 
 ## 7. ERD - Entity Relationship Diagram
 ### *(Primarily for SQL Projects - remove this section if not applicable)*
 
-<!--
-  An ERD shows how your tables connect to each other visually.
-  It is the fastest way for a reviewer to understand the data structure
-  of a SQL project without reading every query.
-
-  HOW TO INCLUDE YOUR ERD:
-  Option A - Image embed (most common):
-    Export your ERD from dbdiagram.io, DBeaver, Lucidchart, or similar.
-    Save to /visuals/erd.png and reference it below.
-
-  Option B - dbdiagram.io code block (version-controllable):
-    Paste your schema definition code directly in the fenced block below.
-    Anyone can paste it into dbdiagram.io to regenerate the visual.
-
-  Option C - Mermaid diagram (renders natively in GitHub):
-    Use the mermaid code block syntax below.
-    GitHub will render this as a diagram automatically.
-
-  PICK ONE. Don't use all three. Delete the options you don't use.
--->
-
-### Option A - Embedded Image
-![ERD Diagram](visuals/erd.png)
-*[Brief caption: e.g., "Three-table schema - orders, customers, and products joined on shared IDs."]*
-
----
-
-### Option B - dbdiagram.io Schema Definition
-```
-Table orders {
-  order_id    int     [pk]
-  customer_id int     [ref: > customers.customer_id]
-  product_id  int     [ref: > products.product_id]
-  order_date  date
-  amount      float
-}
-
-Table customers {
-  customer_id int  [pk]
-  region_code string
-  signup_date date
-}
-
-Table products {
-  product_id   int    [pk]
-  category     string
-  unit_price   float
-}
-```
-*Paste this into [dbdiagram.io](https://dbdiagram.io) to view the visual.*
-
----
-
-### Option C - Mermaid Diagram *(renders on GitHub)*
 ```mermaid
 erDiagram
-    ORDERS {
-        int order_id PK
-        int customer_id FK
-        int product_id FK
-        date order_date
-        float amount
+    PRODUCTS {
+        string product_code PK
+        string product_name
+        string category
+        int units_per_case
+        decimal list_price_per_case_ngn
+        decimal unit_cost_per_case_ngn
     }
     CUSTOMERS {
-        int customer_id PK
-        string region_code
-        date signup_date
+        string customer_id PK
+        string customer_name
+        string customer_type
+        string branch
+        string area
     }
-    PRODUCTS {
-        int product_id PK
-        string category
-        float unit_price
+    SALES {
+        string order_id PK
+        string product_code PK, FK
+        string customer_id FK
+        string branch
+        date order_date
+        int qty_cases
+        decimal unit_price
+        decimal discount
     }
-    ORDERS ||--o{ CUSTOMERS : "placed by"
-    ORDERS ||--o{ PRODUCTS : "contains"
+    STOCK {
+        string branch PK
+        string product_code PK, FK
+        int cases_on_hand
+        int supplier_lead_time_days
+    }
+    PRODUCTS ||--o{ SALES : "sold in"
+    CUSTOMERS ||--o{ SALES : "buys"
+    PRODUCTS ||--o{ STOCK : "held as"
 ```
-
----
 
 **Table Relationships Summary:**
 
 | Relationship | Join Key | Type |
 |-------------|----------|------|
-| `orders` → `customers` | `customer_id` | Many-to-One |
-| `orders` → `products` | `product_id` | Many-to-One |
-| [Add rows as needed] | | |
+| `sales` → `products` | `product_code` | Many-to-One |
+| `sales` → `customers` | `customer_id` | Many-to-One |
+| `stock` → `products` | `product_code` | Many-to-One |
 
 ---
 
 ## 8. Analysis & Metrics
 
-<!--
-  Explain what you measured and how - before you share what you found.
-
-  WHAT GOOD LOOKS LIKE:
-  Metric: "Customer Return Rate"
-  Definition: "Number of transactions flagged as returns divided by total
-               transactions, calculated at product-category and regional grain."
-  Why It Matters: "Return rate - not sales volume - was hypothesised to
-                  explain regional revenue gaps. This metric tests that hypothesis."
-
-  WHAT TO AVOID:
-  ❌ Defining a metric only in code: SUM(returns) / COUNT(transaction_id)
-     That's an implementation. Write the plain-language definition here.
-     Both belong in your project - the definition in the README,
-     the implementation in the code.
--->
-
 ### Analytical Approach
 
-[Describe how you approached the analysis. Were you exploring patterns? Testing a hypothesis? Building and validating a pipeline? Be honest about your method - exploratory work is valid, just call it that.]
+The sales questions are answered descriptively in SQL and Power BI. The forecast is a simple, transparent method (a 3-month moving average) with a held-back test, so its accuracy is measured, not assumed. The reorder model turns the forecast into a decision rule, with one adjustable input.
 
 ### Key Metrics Defined
 
 | Metric | Plain-Language Definition | Why It Matters |
 |--------|--------------------------|----------------|
-| `[Metric 1]` | [What it measures, in one sentence] | [What decision or question it answers] |
-| `[Metric 2]` | [What it measures, in one sentence] | [What decision or question it answers] |
-| `[Metric 3]` | [What it measures, in one sentence] | [What decision or question it answers] |
+| Net sales | Quantity × price × (1 − discount), net of returns | The main revenue figure |
+| Gross margin % | (Net sales − cost of goods sold) ÷ net sales, where cost is quantity × unit cost | Shows profitability by product and branch |
+| Sales growth | Change versus the same month last year | Shows whether sales are rising |
+| WAPE | Total absolute forecast error ÷ total actual cases | Measures forecast accuracy on the test months |
+| Bias | Total forecast ÷ total actual − 1 | Shows whether the forecast runs high or low |
+| Daily demand | Jul-Sep forecast ÷ 92 days | Turns the forecast into a daily rate |
+| Reorder point | Daily demand × lead time + safety stock | Stock level at which to reorder |
+| Days of cover | Cases on hand ÷ daily demand | Shows how urgent a reorder is |
 
 ### Methods Used
 
-- [e.g., Descriptive statistics - distribution, central tendency, outlier detection]
-- [e.g., Trend analysis across [time period]]
-- [e.g., Segmentation / group comparison by [dimension]]
-- [e.g., Correlation analysis between [variable A] and [variable B]]
-- [e.g., SQL window functions for [specific aggregation]]
-- [e.g., Custom aggregation or transformation logic in [tool]]
+- A 3-month moving average per branch and product (36 series), rolled forward one month at a time.
+- A test: train on January 2025 to March 2026, predict April to June 2026, compare with actuals.
+- SQL with a self-join for year-on-year growth and `RANK() OVER (PARTITION BY branch)` for the margin ranking.
+- Excel formulas (`SUMIFS`) for the reorder model, with conditional formatting and a filtered reorder list.
+- Power BI measures for net sales, cost, margin %, growth and returns.
 
 ---
 
 ## 9. Key Insights
 
-<!--
-  Findings + implications. Not just what happened - what it means.
+**Insight 1: Sales are growing, and part of the growth is price.**
+Net sales are ₦1.65bn: Lagos ₦731.8M, Ibadan ₦463.4M and Abuja ₦457.6M. Jan-Jun 2026 is 16.2% above Jan-Jun 2025 (₦611.2M against ₦526.0M). Every month of 2026 grew except Abuja in January (-2.9%), with Ibadan's June up 50.6%. Prices rose about 8% from October 2025, so some of the growth is price, not volume.
 
-  WHAT GOOD LOOKS LIKE:
-  ✅ "Return rates, not sales volume, explain Region A's underperformance.
-      Region A's return rate on home goods was 34% - more than double the
-      company average. Revenue was not lost at the point of sale; it was
-      lost post-sale through refunds. This points to a fulfilment or
-      product quality issue specific to that region, not a demand problem."
+![Net sales and growth](visuals/sql_net_sales_yoy.png)
 
-  WHAT TO AVOID:
-  ❌ "Region A had lower revenue than other regions in Q4."
-     (That's an observation. It describes what happened.
-      An insight says what it means and where to look next.)
+**Insight 2: A few products carry sales, and the margin leaders differ by branch.**
+The top three products by net sales are Malt Drink 330ml Can (₦235.3M), Energy Drink 250ml Can (₦212.4M) and Malt Drink 600ml PET (₦209.0M). By gross margin, Malt Drink 330ml Can leads in Abuja and Ibadan, while Malt Drink 600ml PET leads in Lagos. Iced Tea 50cl is the weakest seller (₦52.2M).
 
-  Aim for 3–6 insights. Quality over quantity.
--->
+![Margin ranking, top 3 per branch](visuals/sql_margin_rank.png)
 
-**Insight 1: [Short descriptive headline]**
-[What you found + what it suggests. One short paragraph.]
+**Insight 3: Demand is strongly seasonal.**
+Demand climbs from March, peaks in April to June, falls through the second half of the year and is lowest in November, with a small rebound in December. All three branches follow the same pattern, and Lagos is the largest.
 
-**Insight 2: [Short descriptive headline]**
-[What you found + what it suggests.]
+![Monthly demand by branch](visuals/demand_by_branch.png)
 
-**Insight 3: [Short descriptive headline]**
-[What you found + what it suggests.]
+**Insight 4: The moving average forecast runs low in a rising season and is likely to run high later.**
+On the test months, the forecast under-predicted by 44.9% (bias -44.9%), with the error between 36.4% (Abuja) and 49.6% (Lagos). A 3-month average of the quiet January to March months cannot see the April jump. The July to September forecast is 70,909 cases (Lagos 31,876, Ibadan 20,254, Abuja 18,779). It starts from the spring peak, and demand fell steadily through that quarter in 2025, so August and September are probably over-forecast.
 
-**Insight 4 (if applicable): [Short descriptive headline]**
-[What you found + what it suggests.]
+![Test months: actual vs forecast](visuals/backtest.png)
+
+![Actual demand and the Jul-Sep 2026 forecast](visuals/forecast.png)
+
+**Insight 5: Most products need reordering now, and the result depends on one assumption.**
+At 7 days of safety stock, 23 of 36 pairs are below their reorder point (Lagos 9, Ibadan 7, Abuja 7). On hand is 3,712 cases against combined reorder points of 8,433. The most urgent by days of cover are Abuja P006 (2.0 days), Ibadan P004 (2.5) and Abuja P003 (3.1). The count moves with the safety-stock input: 14 pairs at 0 days, 19 at 3, 23 at 7 and 29 at 14. Ibadan P008 is below its reorder point by only 2.5 cases.
+
+![Reorder model](visuals/excel_reorder_model.png)
+
 
 ---
 
 ## 10. Recommendations
 
-<!--
-  Action-oriented. Addressed to a real audience.
-  Tied explicitly to the insight that supports each one.
-
-  WHAT GOOD LOOKS LIKE:
-  Priority: High
-  Recommendation: "Conduct a fulfilment audit for home goods deliveries
-                   in Region A - specifically investigating whether returns
-                   correlate with a particular warehouse, carrier, or SKU batch."
-  Based On: Insight 1 - return rate anomaly in Region A
-  Owner: Operations / Supply Chain team
-
-  WHAT TO AVOID:
-  ❌ "Improve the return rate."
-     (Not actionable. Doesn't say who, how, or where to start.)
-  ❌ "Further analysis is needed."
-     (This is a placeholder, not a recommendation.)
--->
-
 | Priority | Recommendation | Based On | Suggested Owner |
 |----------|---------------|----------|-----------------|
-| High | [Specific, actionable step] | [Insight it comes from] | [Who should act] |
-| Medium | [Specific, actionable step] | [Insight it comes from] | [Who should act] |
-| Low | [Exploratory or longer-term suggestion] | [Insight it comes from] | [Who should act] |
+| High | Reorder the 23 pairs below their reorder point, starting with Abuja P006, Ibadan P004 and Abuja P003 (2 to 3 days of cover) | Insight 5 | Inventory / supply planning |
+| High | Check August and September quantities against last year's pattern before committing orders, because the moving average is likely over-forecasting them | Insights 3 and 4 | Planning / analytics |
+| Medium | Set safety-stock days by product and branch instead of one 7-day value, since the reorder count changes from 14 to 29 across 0 to 14 days | Insight 5 | Inventory manager |
+| Low | Fix data capture at the source: Lagos duplicates (60), Abuja missing customer IDs (25) and Ibadan missing quantities (40), and agree one date and price format | Data workflow (Section 5) | Branch data owners / IT |
 
 ---
 
 ## 11. Assumptions & Limitations
 
-<!--
-  WHAT GOOD LOOKS LIKE:
-  Assumption: "Transaction records were assumed to be complete for all five regions.
-               No validation was performed against source system record counts."
-  Limitation: "The analysis cannot distinguish between returns initiated by
-               the customer vs. returns initiated by the business (e.g., recalls).
-               If business-initiated returns are concentrated in Region A, the
-               return rate finding may reflect a policy decision, not a quality issue."
-
-  WHAT TO AVOID:
-  ❌ Leaving this section blank or writing "None known."
-     Every project has limitations. Documenting them is a sign of
-     analytical maturity - not a confession of failure.
--->
-
 ### Assumptions
-- [What did you treat as true without being able to verify?]
-- [What simplifications did you make for scope or feasibility?]
-- [What domain rules or definitions did you accept as given?]
+- Net sales are quantity × price × (1 − discount), with returns reducing them.
+- Cost of goods sold uses one unit cost per product from the product file, so margin rises from October 2025 when prices rose.
+- Safety stock is 7 days of demand, an assumption set in one input cell.
+- Jul-Sep has 92 days, and lead times are taken from the stock file.
 
 ### Limitations
-- [What gaps exist in the data?]
-- [What analysis was out of scope but could affect interpretation?]
-- [What would a more rigorous version of this project include?]
-- [Are there known biases in the data source or collection method?]
+- The forecast is a simple 3-month moving average that under-predicted the test months by 44.9% and is flat after the first forecast month.
+- Eighteen months of data hold one seasonal cycle, so seasonality can be seen but not tested.
+- 125 rows were excluded and cannot be recovered: duplicates, missing quantities and missing customer IDs.
+- The stock file is a single snapshot at 30 June 2026, and the reorder list in Power BI is imported from Excel, so it does not update on its own.
+- Forecasts are in cases, not in naira.
 
 > *The goal here is pre-emptive Q&A. What would a thoughtful skeptic push back on? Document the answer here, before they ask.*
 
@@ -454,23 +329,10 @@ erDiagram
 
 ## 12. Future Enhancements
 
-<!--
-  WHAT GOOD LOOKS LIKE:
-  ✅ "Automate the monthly data pull from the POS export folder using
-      a scheduled Python script, replacing the current manual process."
-  ✅ "Expand the return rate analysis to include carrier-level data,
-      which was unavailable in this dataset but exists in the logistics system."
-
-  WHAT TO AVOID:
-  ❌ "Add a machine learning model."
-     (Vague, and disconnected from the actual findings of this project.)
-  ❌ Listing aspirational features that don't follow logically from the work.
--->
-
-- [ ] [Enhancement 1 - specific and traceable to a real gap in this project]
-- [ ] [Enhancement 2]
-- [ ] [Enhancement 3]
-- [ ] [Enhancement 4]
+- [ ] Replace the moving average with a seasonal method (for example, same month last year) and compare its test error.
+- [ ] Set safety stock by product and branch from demand variability.
+- [ ] Automate a monthly run of the pipeline and forecast.
+- [ ] Connect the dashboard's reorder list to the database so it updates without importing from Excel.
 
 ---
 
@@ -478,22 +340,32 @@ erDiagram
 
 | Deliverable | Description | Location |
 |-------------|-------------|----------|
-| [Name] | [What it contains] | [`/path/to/file`] |
-| [Name] | [What it contains] | [`/path/to/file`] |
-| [Name] | [What it contains] | [`/path/to/file`] |
+| Pipeline | Cleans, checks and loads the three branch files; runs with one command | [`scripts/pipeline.py`](scripts/pipeline.py) |
+| Forecast script | 3-month moving average and its test | [`scripts/forecast.py`](scripts/forecast.py) |
+| Forecast notebook | The forecast, its error and charts | [`notebooks/p2_forecast.ipynb`](notebooks/p2_forecast.ipynb) |
+| SQL queries | Table definitions and both queries | [`queries/`](queries/) |
+| Reorder model | Input cell, reorder model and reorder list | [`reports/p2_reorder_model.xlsx`](reports/p2_reorder_model.xlsx) |
+| Power BI report | One-page dashboard | [`reports/p2_report.pbix`](reports/p2_report.pbix) |
+| Memo | One page with five answers and the reorder list summary | [`docs/p2_memo.pdf`](docs/p2_memo.pdf) |
+| Data dictionary | Every file and column | [`docs/data_dictionary.md`](docs/data_dictionary.md) |
+| Outputs | Forecast files and run results | [`data/processed/`](data/processed/) |
+
+**To rerun:** put the six input files in `data/raw/`, then install `requirements.txt`. From the repository's main folder run `python scripts/pipeline.py`, then `python scripts/forecast.py`, then `python scripts/check_outputs.py`. To load MySQL as well, set the `DB_PASSWORD` environment variable first (PowerShell: `$env:DB_PASSWORD = "your_password"`). Expected: 36,339 clean rows, 125 exceptions, 34 returns kept.
 
 ---
 
 ## 14. Author
 
-**[Your Name]**
-[Your role or title - current or target]
+**Chiamaka Ijezie**
 
-- 🔗 [LinkedIn URL]
-- 💼 [Portfolio or GitHub profile URL]
-- 📧 [Email - optional]
+Data Analyst
+
+- 🔗 [LinkedIn](https://www.linkedin.com/in/chiamaka-vanessa-ijezie-techieuj/)
+- 💼 [GitHub](https://github.com/Ama-Amy)
+- 📧 vanessaijezie@gmail.com
 
 ---
 
-*Last updated: [Month YYYY]*
-*If this template helped you, consider starring the repository.*
+*Last updated: December 2026*
+
+
